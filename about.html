@@ -144,8 +144,14 @@
 
     <!-- content 3 -->
     <nav class="about-page-nav" aria-label="About page sections">
-      <img class="about-page-nav-left" src="assets/images/sub/cutton1.svg" alt="cutton1" aria-hidden="true">
-      <img class="about-page-nav-right" src="assets/images/sub/cutton2.svg" alt="cutton2" aria-hidden="true">
+      <picture class="about-curtain-layer">
+        <source media="(max-width: 1199.98px)" srcset="assets/images/sub/cutton1-responsive.svg">
+        <img class="about-page-nav-left" src="assets/images/sub/cutton1.svg" alt="cutton1" aria-hidden="true">
+      </picture>
+      <picture class="about-curtain-layer">
+        <source media="(max-width: 1199.98px)" srcset="assets/images/sub/cutton2-responsive.svg">
+        <img class="about-page-nav-right" src="assets/images/sub/cutton2.svg" alt="cutton2" aria-hidden="true">
+      </picture>
       <div class="about-page-nav-content">
         <a class="about-page-nav-brand" href="index.html#top">Page On</a>
         <span class="about-page-nav-rule" aria-hidden="true"></span>
@@ -237,6 +243,7 @@
     ).forEach((trigger) => aboutRepeatObserver.observe(trigger));
   </script>
   <script src="js/mouse-follower.js?v=firefly4" defer></script>
+  <script src="js/video-framing.js" defer></script>
 </body>
 
 </html>
