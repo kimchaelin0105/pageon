@@ -1107,8 +1107,9 @@ img {
 
 /* content 6 */
 .brand-banner {
+    position: relative;
     width: min(100%, 1919px);
-    aspect-ratio: 1919 / 864;
+    aspect-ratio: 1280 / 574;
     margin: 0 auto;
     overflow: hidden;
 }
@@ -1341,13 +1342,13 @@ input[type="submit"],
 
 
 /* Responsive: shared header/footer and main page. Tablet <= 1199px. */
-@media (max-width: 1199px) {
+@media (max-width: 1199.98px) {
     body { overflow-x: clip; }
     .site-header { top: 12px; width: calc(100% - 32px); height: 64px; }
     .nav-pill { display: grid; grid-template-columns: 1fr 1fr 140px 1fr 1fr; align-items: center; padding: 0 18px; }
     .nav-pill > a:not(.brand) { position: static; transform: none; text-align: center; font-size: 17px; padding: 18px 4px; }
     .brand { position: static; width: 140px; height: 64px; transform: none; }
-    .hero { height: auto; min-height: 340px; aspect-ratio: 1916 / 847; }
+    .hero { height: auto; min-height: 0; aspect-ratio: 1280 / 481; }
     .about-section { height: auto; padding: 80px 32px; }
     .about-inner { width: 100%; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; }
     .about-copy { height: auto; padding-top: 0; }
@@ -1402,7 +1403,7 @@ input[type="submit"],
     .nav-pill { grid-template-columns: 1fr 1fr 96px 1fr 1fr; padding: 0 8px; }
     .nav-pill > a:not(.brand) { font-size: 12px; padding: 17px 2px; }
     .brand { width: 96px; height: 54px; }
-    .hero { min-height: 280px; aspect-ratio: 4 / 3; }
+    .hero { min-height: 0; aspect-ratio: 1280 / 481; }
     .about-section { padding: 60px 24px; }
     .about-inner { grid-template-columns: minmax(0, 1fr); gap: 36px; }
     .about-title h2, .healing-heading h2, .event-heading h2, .instagram-title { font-size: 28px; }
@@ -1466,32 +1467,98 @@ input[type="submit"],
 @keyframes spark-fade{to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(0)}}
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.firefly,.spark{display:none}}
 
-/* Full footer scene video: crop only the encoded top/bottom black bars. */
+/* Video frames are sized from their visible scene by video-framing.js. */
 .site-footer { isolation: isolate; }
 .site-footer > .footer-cat {
     position: absolute;
     z-index: 0;
-    top: -14.45%;
-    left: 0;
-    bottom: auto;
+    inset: 0;
     width: 100%;
-    height: 128.9%;
+    height: 100%;
     max-width: none;
     display: block;
     object-fit: cover;
-    object-position: center;
     pointer-events: none;
     animation: none;
     transform: none;
-    will-change: auto;
 }
-@media (max-width: 600px) {
-    .site-footer > .footer-cat { object-position: 70% center; }
+.hero-video.is-scene-framed,
+.about-hero-video.is-scene-framed,
+.brand-banner video.is-scene-framed,
+.site-footer > .footer-cat.is-scene-framed {
+    position: absolute;
+    right: auto;
+    bottom: auto;
+    max-width: none;
+    object-fit: fill;
 }
-
 @media (hover: hover) and (pointer: fine) {
     :root {
         --page-cursor: url("../assets/images/main/cursor-flower.svg?v=original3") 12 12, auto;
         --action-cursor: url("../assets/images/main/cursor-flower-hover.svg?v=outline4") 12 12, pointer;
+    }
+}
+
+/* Main page only: keep the subpage layouts unchanged. */
+.page-main { overflow-x: clip; }
+.page-main .hero {
+    width: 100%;
+    max-width: 1916px;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1280 / 481;
+}
+.page-main .is-scene-framed {
+    transform: translateX(-50%);
+    margin: 0;
+}
+.page-main .event-heading { margin-bottom: clamp(110px, 11vw, 200px); }
+.page-main .event-cat-logo {
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: calc(100% - 12px);
+    width: clamp(90px, 11vw, 211px);
+    height: auto;
+    aspect-ratio: 211.01 / 186.99;
+}
+.page-main .site-footer { padding-top: clamp(48px, 7vw, 134px); }
+.page-main .footer-info,
+.page-main .copyright {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: min(1210px, calc(100% - clamp(48px, 12vw, 160px)));
+    margin-right: auto;
+    margin-left: auto;
+    transform: none;
+}
+.page-main .copyright {
+    margin-top: clamp(30px, 4vw, 64px);
+    overflow-wrap: anywhere;
+}
+@media (min-width: 1200px) and (max-width: 1599.98px) {
+    .page-main .guidelines {
+        grid-template-columns: minmax(0, 600px) minmax(0, 388px);
+        column-gap: clamp(40px, 8vw, 160px);
+    }
+    .page-main .guidelines-book,
+    .page-main .guide-card,
+    .page-main .guide-card .guide-photo { max-width: 100%; }
+}
+@media (max-width: 1199.98px) {
+    .page-main .footer-info, .page-main .copyright { width: 100%; }
+}
+
+/* Mobile guideline video: hide the thin encoded edge inside the rounded frame. */
+@media (max-width: 600px) {
+    .page-main .guidelines-book { overflow: hidden; }
+    .page-main .guidelines-video {
+        inset: -3px;
+        width: calc(100% + 6px);
+        height: calc(100% + 6px);
+        max-width: none;
+        object-fit: cover;
     }
 }
