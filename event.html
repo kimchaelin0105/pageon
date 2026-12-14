@@ -32,7 +32,11 @@
         </a>
         <a class="nav-about" href="about.html">about</a>
         <a class="nav-menu" href="index.html#signature">menu</a>
-      </nav>
+      <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu-panel">
+          <span></span><span></span><span></span>
+        </button>
+        </nav>
+      <nav id="mobile-menu-panel" class="mobile-menu" aria-label="모바일 메뉴" hidden></nav>
     </header>
 
     <div class="inner_banner">
@@ -175,8 +179,3 @@
     document.querySelectorAll(".event-book-page, .inner_banner .title").forEach((page) => {
       eventPosterObserver.observe(page);
     });
-  </script>
-  <script src="js/mouse-follower.js?v=firefly4" defer></script>
-  <script src="js/video-framing.js" defer></script>
-  <script src="js/mobile-menu.js" defer></script>
-</body>
