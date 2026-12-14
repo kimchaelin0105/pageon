@@ -1494,8 +1494,8 @@ input[type="submit"],
 }
 @media (hover: hover) and (pointer: fine) {
     :root {
-        --page-cursor: url("../assets/images/main/cursor-flower.svg?v=original3") 12 12, auto;
-        --action-cursor: url("../assets/images/main/cursor-flower-hover.svg?v=outline4") 12 12, pointer;
+        --page-cursor: url("../assets/images/main/cursor-flower.svg") 12 12, auto;
+        --action-cursor: url("../assets/images/main/cursor-flower-hover.svg") 12 12, pointer;
     }
 }
 
